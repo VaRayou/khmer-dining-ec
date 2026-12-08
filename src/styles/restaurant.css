@@ -3152,3 +3152,241 @@ html[data-lang="km"] .nh-shell .nh-review-card p {
     gap: 5px;
   }
 }
+
+
+/* ==========================================================================
+   Mobile-First Smooth Experience Overhaul (Phones & Small Tablets)
+   ========================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+.nh-shell button,
+.nh-shell a,
+.nh-shell input,
+.nh-shell select {
+  touch-action: manipulation;
+}
+
+@media (max-width: 860px) {
+  /* Tasting Table: keep CTA & arrows usable and cleanly proportioned on mobile */
+  .nh-tasting {
+    min-height: 100svh;
+    height: auto;
+    padding-top: 72px;
+    padding-bottom: 24px;
+  }
+  .nh-tasting__grid {
+    gap: 14px;
+    padding-inline: 16px;
+  }
+  .nh-panel__bottom {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .nh-panel__bottom .nh-btn {
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+  .nh-table-wrap {
+    --d: min(116vw, 52vh);
+    top: 6%;
+  }
+
+  /* Bakong KHQR Modal stacks cleanly on mobile */
+  .nh-khqr-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .nh-khqr-card {
+    max-width: 290px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .nh-khqr-modal {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Compact mobile navbar */
+  .nh-nav__inner {
+    height: 64px;
+    gap: 8px;
+  }
+  .nh-nav__actions {
+    gap: 6px;
+  }
+  .nh-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Tighter page hero & section vertical rhythm on mobile */
+  .nh-page-hero {
+    padding: 96px 0 36px;
+  }
+  .nh-section {
+    padding: 56px 0;
+  }
+  .nh-section-head {
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+  .nh-h1 {
+    font-size: clamp(32px, 8.8vw, 52px) !important;
+    line-height: 1.08 !important;
+  }
+  .nh-h2 {
+    font-size: clamp(28px, 7.6vw, 44px) !important;
+    line-height: 1.12 !important;
+  }
+  .nh-lead {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* UberEats/GrabFood-style horizontal swipeable filter chips on mobile */
+  .nh-toolbar {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .nh-toolbar__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .nh-toolbar__row .nh-field {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .nh-chips {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 8px;
+  }
+  .nh-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .nh-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Chef's special rings fit comfortably on phones */
+  .nh-chef__media {
+    max-width: 290px !important;
+    margin: 0 auto 12px;
+  }
+
+  /* Reservation time slots grid */
+  .nh-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Floating mobile cart bar respects safe-area inset */
+  .nh-float-cart {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    padding: 8px 10px 8px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Dish cards: clean 2-col layout with stacked price + full-width Add button */
+  .nh-grid--4,
+  .nh-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .nh-card {
+    border-radius: 14px;
+  }
+  .nh-card__body {
+    padding: 12px !important;
+  }
+  .nh-card__title {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+  }
+  .nh-card__kh {
+    font-size: 11px !important;
+  }
+  .nh-card__footer {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding-top: 10px !important;
+  }
+  .nh-card__price {
+    font-size: 20px !important;
+  }
+  .nh-card__add {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Food detail actions stack full width on small phones */
+  .nh-detail__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nh-detail__actions .nh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Order Progress Tracker compact 2x2 */
+  .nh-tracker {
+    padding: 14px;
+  }
+  .nh-tracker__step {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .nh-tracker__node {
+    width: 26px;
+    height: 26px;
+  }
+  .nh-tracker__title {
+    font-size: 11.5px;
+  }
+  .nh-tracker__sub {
+    font-size: 10px;
+  }
+
+  /* Segmented reservation controls fit cleanly on 360px phones */
+  .nh-res-seg__btn {
+    padding: 6px 10px;
+    font-size: 10.5px;
+  }
+  .nh-reserve__live-pill {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nh-grid--4,
+  .nh-grid--3 {
+    grid-template-columns: 1fr !important;
+  }
+  .nh-card__footer {
+    flex-direction: row;
+    align-items: center !important;
+  }
+  .nh-card__add {
+    width: auto;
+  }
+}
