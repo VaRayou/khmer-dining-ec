@@ -128,7 +128,7 @@ function ShopNavbar() {
             </button>
             <Link
               to="/wishlist"
-              className="nh-icon-btn"
+              className="nh-icon-btn nh-hide-mobile-icon"
               aria-label={`Wishlist (${wishCount})`}
             >
               <Heart size={17} />
@@ -149,7 +149,7 @@ function ShopNavbar() {
             </button>
 
             {isAuthenticated ? (
-              <div className="nh-account">
+              <div className="nh-account nh-hide-mobile-icon">
                 <button
                   type="button"
                   className="nh-icon-btn"
@@ -188,7 +188,7 @@ function ShopNavbar() {
                 </AnimatePresence>
               </div>
             ) : (
-              <Link to="/login" className="nh-icon-btn" aria-label="Sign in">
+              <Link to="/login" className="nh-icon-btn nh-hide-mobile-icon" aria-label="Sign in">
                 <User size={17} />
               </Link>
             )}
@@ -264,13 +264,29 @@ function ShopNavbar() {
             >
               Reserve a Table <ArrowUpRight size={22} />
             </Link>
+            <Link
+              to="/wishlist"
+              className="nh-drawer__link"
+              onClick={() => setDrawer(false)}
+            >
+              Saved Dishes{wishCount > 0 ? ` (${wishCount})` : ""} <ArrowUpRight size={22} />
+            </Link>
+            {(isAdmin || isStaff || isDriver) && (
+              <Link
+                to="/admin/dashboard"
+                className="nh-drawer__link"
+                onClick={() => setDrawer(false)}
+              >
+                Admin Console <ArrowUpRight size={22} />
+              </Link>
+            )}
             <div className="nh-drawer__foot">
               <Link
                 to={isAuthenticated ? "/account" : "/login"}
                 className="nh-btn nh-btn--gold nh-btn--block"
                 onClick={() => setDrawer(false)}
               >
-                {isAuthenticated ? "My account" : "Sign in"}
+                {isAuthenticated ? "My Account & Orders" : "Sign In"}
               </Link>
             </div>
           </motion.div>

@@ -30,8 +30,8 @@ function ProductCard({ product }) {
   return (
     <article className={`nh-card ${soldOut ? 'is-soldout' : ''}`}>
       <Link to={`/shop/${product.id}`} className="nh-card__media" aria-label={`View ${dish.name}`}>
-        <img src={product.image} alt={dish.name} loading="lazy" />
-        {altImage && <img className="nh-card__alt" src={altImage} alt="" loading="lazy" />}
+        <img src={product.image} alt={dish.name} loading="lazy" decoding="async" />
+        {altImage && <img className="nh-card__alt" src={altImage} alt="" loading="lazy" decoding="async" />}
         <div className="nh-card__vignette" aria-hidden="true" />
 
         <div className="nh-card__flags">

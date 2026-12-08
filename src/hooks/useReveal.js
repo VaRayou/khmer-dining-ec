@@ -14,25 +14,29 @@ export function useReveal(scopeRef, deps = []) {
     const scope = scopeRef.current;
     if (!scope || prefersReducedMotion()) return undefined;
 
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+    const travel = isMobile ? 18 : 44;
+    const dur = isMobile ? 0.45 : MOTION.slow;
+
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
         gsap.from(el, {
-          y: 44,
+          y: travel,
           opacity: 0,
-          duration: MOTION.slow,
+          duration: dur,
           ease: MOTION.ease,
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
         });
       });
 
       gsap.utils.toArray('[data-reveal-stagger]').forEach((group) => {
         gsap.from(group.children, {
-          y: 56,
+          y: isMobile ? 20 : 56,
           opacity: 0,
-          duration: MOTION.slow,
+          duration: dur,
           ease: MOTION.ease,
-          stagger: 0.12,
-          scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+          stagger: isMobile ? 0.05 : 0.12,
+          scrollTrigger: { trigger: group, start: 'top 90%', once: true },
         });
       });
 
@@ -40,26 +44,28 @@ export function useReveal(scopeRef, deps = []) {
         const inner = el.querySelectorAll(':scope > span');
         if (!inner.length) return;
         gsap.from(inner, {
-          yPercent: 110,
-          duration: MOTION.slow,
+          yPercent: isMobile ? 60 : 110,
+          duration: dur,
           ease: MOTION.ease,
-          stagger: 0.12,
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          stagger: isMobile ? 0.06 : 0.12,
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
         });
       });
 
-      gsap.utils.toArray('[data-parallax]').forEach((el) => {
-        const amount = Number(el.getAttribute('data-parallax')) || 8;
-        gsap.fromTo(
-          el,
-          { yPercent: -amount },
-          {
-            yPercent: amount,
-            ease: 'none',
-            scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: true },
-          }
-        );
-      });
+      if (!isMobile) {
+        gsap.utils.toArray('[data-parallax]').forEach((el) => {
+          const amount = Number(el.getAttribute('data-parallax')) || 8;
+          gsap.fromTo(
+            el,
+            { yPercent: -amount },
+            {
+              yPercent: amount,
+              ease: 'none',
+              scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: true },
+            }
+          );
+        });
+      }
     }, scope);
 
     ScrollTrigger.refresh();

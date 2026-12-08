@@ -7,6 +7,9 @@ function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
+    if (typeof window.__loadYeakAdminAssets === 'function') {
+      window.__loadYeakAdminAssets();
+    }
     document.documentElement.style.fontSize = '16px';
     return () => {
       document.documentElement.style.fontSize = '';

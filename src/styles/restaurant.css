@@ -3213,30 +3213,92 @@ html {
   }
 }
 
+/* Never show legacy E-Shopper orange scrollUp button */
+#scrollUp {
+  display: none !important;
+}
+
+/* Disable hover transforms & view-pill on touch devices for smooth 60fps scrolling */
+@media (hover: none) {
+  .nh-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .nh-card:hover .nh-card__media img {
+    transform: none !important;
+  }
+  .nh-card__view-pill {
+    display: none !important;
+  }
+  .nh-card__alt {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
-  /* Compact mobile navbar */
+  /* Compact mobile navbar — zero overlap between YEAK wordmark & action icons */
+  :root {
+    --nh-nav-h: 62px;
+  }
+  .nh-nav.is-solid {
+    backdrop-filter: none;
+    background: rgba(13, 13, 12, 0.96);
+  }
   .nh-nav__inner {
-    height: 64px;
+    height: 62px;
     gap: 8px;
   }
-  .nh-nav__actions {
-    gap: 6px;
+  .nh-logo {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .nh-logo__mark {
+    width: 32px;
+    height: 32px;
+  }
+  .nh-logo__word {
+    font-size: 21px;
+    letter-spacing: 0.02em;
+  }
+  .nh-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .nh-hide-mobile-icon {
+    display: none !important;
   }
   .nh-icon-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+  }
+  .nh-lang {
+    padding: 2px;
+  }
+  .nh-lang button {
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+
+  /* Reduce GPU backdrop-filter load on mobile cards & badges */
+  .nh-flag,
+  .nh-card__heart,
+  .nh-card__view-pill {
+    backdrop-filter: none !important;
+  }
+  .nh-card__view-pill {
+    display: none !important;
   }
 
   /* Tighter page hero & section vertical rhythm on mobile */
   .nh-page-hero {
-    padding: 96px 0 36px;
+    padding: 88px 0 32px;
   }
   .nh-section {
-    padding: 56px 0;
+    padding: 52px 0;
   }
   .nh-section-head {
-    margin-bottom: 28px;
-    gap: 16px;
+    margin-bottom: 24px;
+    gap: 14px;
   }
   .nh-h1 {
     font-size: clamp(32px, 8.8vw, 52px) !important;
@@ -3254,7 +3316,7 @@ html {
   /* UberEats/GrabFood-style horizontal swipeable filter chips on mobile */
   .nh-toolbar {
     gap: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
   .nh-toolbar__row {
     flex-direction: column;
@@ -3283,7 +3345,7 @@ html {
 
   /* Chef's special rings fit comfortably on phones */
   .nh-chef__media {
-    max-width: 290px !important;
+    max-width: 280px !important;
     margin: 0 auto 12px;
   }
 
@@ -3301,40 +3363,105 @@ html {
   }
 }
 
-@media (max-width: 520px) {
-  /* Dish cards: clean 2-col layout with stacked price + full-width Add button */
+@media (max-width: 640px) {
+  /* Dish cards: clean 2-col layout with compact badges, crisp typography, and stacked full-width Add button */
   .nh-grid--4,
   .nh-grid--3 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 10px !important;
   }
   .nh-card {
     border-radius: 14px;
   }
-  .nh-card__body {
-    padding: 12px !important;
+  .nh-card__media {
+    aspect-ratio: 4 / 3;
   }
-  .nh-card__title {
-    font-size: 17px !important;
-    line-height: 1.2 !important;
+  .nh-card__flags {
+    top: 6px !important;
+    left: 6px !important;
+    gap: 4px !important;
+    max-width: calc(100% - 40px) !important;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nh-flag {
+    padding: 2px 6px !important;
+    font-size: 7.5px !important;
+    letter-spacing: 0.08em !important;
+    background: rgba(13, 13, 12, 0.88) !important;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nh-card__heart {
+    top: 6px !important;
+    right: 6px !important;
+    width: 28px !important;
+    height: 28px !important;
+    background: rgba(13, 13, 12, 0.84) !important;
+  }
+  .nh-card__heart svg {
+    width: 13px;
+    height: 13px;
+  }
+  .nh-card__body {
+    padding: 10px 10px 12px !important;
+    gap: 6px !important;
+  }
+  .nh-card__top-meta {
+    gap: 4px !important;
+  }
+  .nh-card__cat {
+    font-size: 8px !important;
+    letter-spacing: 0.14em !important;
   }
   .nh-card__kh {
-    font-size: 11px !important;
+    font-size: 10px !important;
   }
-  .nh-card__footer {
-    flex-direction: column;
+  .nh-card__title {
+    font-size: 15.5px !important;
+    line-height: 1.22 !important;
+  }
+  .nh-card__desc {
+    display: none !important;
+  }
+  .nh-card__meta {
+    gap: 4px !important;
+    margin-top: 0 !important;
+  }
+  .nh-mini {
+    font-size: 7.5px !important;
+    padding: 2px 6px !important;
+    letter-spacing: 0.06em !important;
+  }
+  .nh-card__foot {
+    flex-direction: column !important;
     align-items: stretch !important;
     gap: 8px !important;
-    padding-top: 10px !important;
+    padding-top: 8px !important;
   }
-  .nh-card__price {
-    font-size: 20px !important;
+  .nh-card__price-col {
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+  }
+  .nh-card__price-col .nh-price {
+    font-size: 18px !important;
+  }
+  .nh-card__avail {
+    font-size: 8px !important;
+    letter-spacing: 0.06em !important;
+    gap: 4px !important;
   }
   .nh-card__add {
-    width: 100%;
-    justify-content: center;
+    width: 100% !important;
+    justify-content: center !important;
     padding: 8px 10px !important;
-    font-size: 11px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.08em !important;
+    min-height: 36px;
   }
 
   /* Food detail actions stack full width on small phones */
@@ -3377,16 +3504,20 @@ html {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 350px) {
   .nh-grid--4,
   .nh-grid--3 {
     grid-template-columns: 1fr !important;
   }
-  .nh-card__footer {
-    flex-direction: row;
+  .nh-card__foot {
+    flex-direction: row !important;
     align-items: center !important;
   }
+  .nh-card__price-col {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
   .nh-card__add {
-    width: auto;
+    width: auto !important;
   }
 }
