@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gradSignUp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6" />
+    </linearGradient>
+    <filter id="shadowSignUp" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Circular background halo -->
+  <circle cx="250" cy="250" r="190" fill="url(#gradSignUp)" opacity="0.25" />
+  <circle cx="250" cy="250" r="140" fill="#ffffff" opacity="0.3" />
+
+  <!-- Rocket & Gift / Joining illustration -->
+  <g filter="url(#shadowSignUp)">
+    <!-- Base Gift Box Platform -->
+    <rect x="150" y="240" width="200" height="150" rx="20" fill="#ffffff" />
+    <rect x="140" y="220" width="220" height="36" rx="10" fill="#4EA685" />
+    <!-- Ribbon Vertical -->
+    <rect x="235" y="220" width="30" height="170" fill="#57B894" />
+    <!-- Ribbon Bow Top -->
+    <path d="M 235 220 C 205 180 180 200 235 220" fill="#4EA685" />
+    <path d="M 265 220 C 295 180 320 200 265 220" fill="#4EA685" />
+
+    <!-- Rocket / Flying Upwards -->
+    <g transform="translate(250, 150) rotate(-25)">
+      <!-- Rocket body -->
+      <path d="M 0 -70 C 25 -30 25 30 0 45 C -25 30 -25 -30 0 -70 Z" fill="#ffffff" stroke="#4EA685" stroke-width="4" />
+      <!-- Rocket Nose -->
+      <path d="M 0 -70 C 18 -42 0 -25 0 -25 C 0 -25 -18 -42 0 -70 Z" fill="#4EA685" />
+      <!-- Porthole Window -->
+      <circle cx="0" cy="-2" r="14" fill="#57B894" stroke="#ffffff" stroke-width="3" />
+      <!-- Wings -->
+      <path d="M -18 15 L -35 35 L -14 38 Z" fill="#4EA685" />
+      <path d="M 18 15 L 35 35 L 14 38 Z" fill="#4EA685" />
+      <!-- Flame -->
+      <path d="M -8 45 C 0 75 0 75 8 45 Z" fill="#FFA500" />
+      <path d="M -4 45 C 0 60 0 60 4 45 Z" fill="#FFFF00" />
+    </g>
+
+    <!-- Floating Badge Right -->
+    <g transform="translate(350, 240) rotate(10)">
+      <circle cx="25" cy="25" r="28" fill="#ffffff" stroke="#4EA685" stroke-width="4" />
+      <text x="25" y="32" font-size="22" font-family="'Poppins', sans-serif" font-weight="bold" fill="#4EA685" text-anchor="middle">%</text>
+    </g>
+
+    <!-- Sparkles and stars -->
+    <path d="M 110 180 L 115 165 L 120 180 L 135 185 L 120 190 L 115 205 L 110 190 L 95 185 Z" fill="#ffffff" opacity="0.9" />
+    <path d="M 390 140 L 394 128 L 398 140 L 410 144 L 398 148 L 394 160 L 390 148 L 378 144 Z" fill="#ffffff" opacity="0.9" />
+    <circle cx="130" cy="380" r="8" fill="#ffffff" opacity="0.7" />
+    <circle cx="360" cy="380" r="10" fill="#ffffff" opacity="0.7" />
+  </g>
+</svg>

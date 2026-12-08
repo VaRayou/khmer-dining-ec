@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+  <radialGradient id="ivoryRim" cx="38%" cy="34%" r="68%">
+    <stop offset="0" stop-color="#fbf8f1"/><stop offset="0.72" stop-color="#ece6d8"/><stop offset="0.93" stop-color="#d5cebe"/><stop offset="1" stop-color="#a8a090"/>
+  </radialGradient>
+  <radialGradient id="ivoryWell" cx="44%" cy="42%" r="62%">
+    <stop offset="0" stop-color="#f4efe4"/><stop offset="0.78" stop-color="#e4dccb"/><stop offset="1" stop-color="#c9c0ad"/>
+  </radialGradient>
+  <radialGradient id="stoneRim" cx="38%" cy="32%" r="68%">
+    <stop offset="0" stop-color="#5a5854"/><stop offset="0.6" stop-color="#3a3835"/><stop offset="0.92" stop-color="#252422"/><stop offset="1" stop-color="#171615"/>
+  </radialGradient>
+  <radialGradient id="stoneWell" cx="46%" cy="44%" r="62%">
+    <stop offset="0" stop-color="#3c3a37"/><stop offset="0.75" stop-color="#282624"/><stop offset="1" stop-color="#1a1917"/>
+  </radialGradient>
+  <radialGradient id="glaze" cx="36%" cy="30%" r="68%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="1" stop-color="#000000" stop-opacity="0.24"/>
+  </radialGradient>
+  <filter id="speckle" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.16 0"/>
+  </filter>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+  </filter>
+  <filter id="deep" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="3" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.62"/>
+  </filter>
+  <radialGradient id="glass" cx="35%" cy="30%" r="72%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.52"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+  </radialGradient>
+  <clipPath id="plateClip"><circle cx="300" cy="300" r="286"/></clipPath>
+</defs><circle cx="300" cy="300" r="268" fill="#241810" filter="url(#deep)"/><circle cx="300" cy="300" r="256" fill="none" stroke="#523a24" stroke-width="3"/><circle cx="300" cy="300" r="172" fill="#dfe6e6" opacity="0.32" filter="url(#soft)"/><circle cx="300" cy="300" r="160" fill="#9c5110"/><circle cx="300" cy="300" r="142" fill="#c26e19"/><rect x="236" y="236" width="128" height="128" rx="14" fill="#f4f8f8" opacity="0.52" transform="rotate(14 300 300)"/><rect x="244" y="244" width="112" height="112" rx="10" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="3" transform="rotate(14 300 300)"/><path d="M170 250 A 150 150 0 0 1 300 150" stroke="#e47a1a" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="300" cy="300" r="172" fill="url(#glass)"/></svg>

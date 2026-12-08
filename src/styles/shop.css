@@ -1,0 +1,777 @@
+/* ==========================================================================
+   CUSTOMER SHOP STYLES & E-SHOPPER ENHANCEMENTS
+   ========================================================================== */
+
+/* Navbar refinements */
+.cart-badge-count {
+  background-color: #FE980F;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  padding: 3px 7px;
+  margin-left: 5px;
+  font-weight: 700;
+}
+
+.cart-link-highlight {
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-access-badge {
+  background: #1e293b;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 4px;
+}
+
+.admin-access-badge:hover {
+  background: #0f172a;
+  color: #7dd3fc !important;
+}
+
+.btn-nav-logout {
+  background: none;
+  border: none;
+  color: #696763;
+  padding: 10px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-nav-logout:hover {
+  color: #e74c3c;
+}
+
+/* Header search box */
+.search_box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search_box input {
+  background: #F0F0E9;
+  border: medium none;
+  color: #121212;
+  font-family: 'roboto';
+  font-size: 13px;
+  font-weight: 300;
+  height: 35px;
+  outline: medium none;
+  padding-left: 14px;
+  padding-right: 38px;
+  width: 175px;
+  background-image: none;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.search_box input:focus {
+  width: 210px;
+  background-color: #e9e9e1;
+}
+
+.search-btn-inside {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #696763;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.search-btn-inside:hover {
+  color: #FE980F;
+}
+
+/* Product Card Refinements */
+.eshop-product-card {
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #ffffff;
+}
+
+.eshop-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-img-box {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafafa;
+}
+
+.product-thumb {
+  max-height: 210px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.eshop-product-card:hover .product-thumb {
+  transform: scale(1.04);
+}
+
+.product-badge-discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.product-badge-soldout {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #7f8c8d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.price-tag-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.price-tag-wrapper h2 {
+  color: #FE980F;
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.original-price {
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+.product-title-link a {
+  color: #363432;
+  font-weight: 500;
+  font-size: 15px;
+  display: inline-block;
+  margin: 6px 0 4px;
+}
+
+.product-title-link a:hover {
+  color: #FE980F;
+}
+
+.product-short-desc {
+  font-size: 12px;
+  color: #696763;
+  padding: 0 10px;
+  height: 34px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.product-actions-btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 15px;
+}
+
+.view-details-btn {
+  background: #f5f5ed;
+  border: 1px solid #dcdcd3;
+  color: #696763;
+  font-size: 13px;
+}
+
+.view-details-btn:hover {
+  background: #e2e2d8;
+  color: #333;
+}
+
+.btn-link-action {
+  background: none;
+  border: none;
+  color: #696763;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-link-action:hover {
+  color: #FE980F;
+}
+
+/* Product Filter Bar */
+.product-filter-bar {
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+}
+
+.filter-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filter-input-wrap .filter-icon {
+  position: absolute;
+  left: 12px;
+  color: #9ca3af;
+}
+
+.filter-search-input {
+  padding-left: 34px;
+  padding-right: 30px;
+  border-radius: 4px;
+  height: 38px;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.filter-select {
+  height: 38px;
+  border-radius: 4px;
+}
+
+.filter-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 13px;
+  color: #696763;
+}
+
+.btn-reset-filters {
+  background: none;
+  border: none;
+  color: #FE980F;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-reset-filters:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar Custom Category Buttons */
+.sidebar-cat-btn {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  color: #696763;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: block;
+}
+
+.sidebar-cat-btn:hover,
+.sidebar-cat-btn.active-cat {
+  color: #FE980F;
+  background: #fff8ef;
+  font-weight: 600;
+}
+
+/* Product Details Page */
+.main-product-image {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.details-discount-tag {
+  background: #e74c3c;
+  color: #fff;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.thumbnail-gallery-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.thumb-btn {
+  border: 2px solid transparent;
+  padding: 2px;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+}
+
+.thumb-btn.active-thumb {
+  border-color: #FE980F;
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.price-and-cart-row {
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 20px 0;
+  margin: 20px 0;
+}
+
+.price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.price-box .current-price {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FE980F;
+}
+
+.price-box .strike-price {
+  font-size: 18px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.quantity-controls-wrap {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.qty-input-group {
+  display: inline-flex;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.qty-input {
+  width: 50px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid #d1d5db;
+  border-right: 1px solid #d1d5db;
+  font-weight: 600;
+  outline: none;
+}
+
+.details-actions-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-buy-now {
+  background: #27ae60;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-buy-now:hover:not(:disabled) {
+  background: #219653;
+}
+
+/* Cart Summary Box */
+.cart-summary-box {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.summary-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #363432;
+  margin: 0 0 20px;
+  border-bottom: 2px solid #FE980F;
+  padding-bottom: 10px;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.summary-divider {
+  border-bottom: 1px solid #eee;
+  margin: 8px 0;
+}
+
+.summary-total {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+}
+
+.summary-total .total-amount {
+  color: #FE980F;
+}
+
+.btn-continue-shopping {
+  color: #696763;
+  font-size: 14px;
+}
+
+.btn-continue-shopping:hover {
+  color: #FE980F;
+}
+
+/* ==========================================================================
+   INSTA360 STORE & LUNA ULTRA FLAGSHIP THEME STYLES
+   Inspired by https://www.insta360.com/product/insta360-luna-ultra & store.insta360.com
+   ========================================================================== */
+
+.insta-store-viewport {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', sans-serif !important;
+  color: #f1f5f9;
+  background-color: #0a0a0c !important;
+  min-height: 100vh;
+}
+
+.insta-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Header & Announcement */
+.insta-header-root {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.insta-top-announcement {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 0;
+}
+
+.insta-badge-pill {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #020617;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+}
+
+.insta-main-nav {
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 0;
+  transition: all 0.3s ease;
+}
+
+.insta-nav-link {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.insta-nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.insta-nav-search-input {
+  background: #18191e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 12px;
+  border-radius: 9999px;
+  padding: 7px 32px 7px 14px;
+  width: 220px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.insta-nav-search-input:focus {
+  width: 260px;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.insta-cart-button {
+  background: #18191e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.insta-cart-button:hover {
+  background: #f59e0b;
+  color: #020617;
+  border-color: #f59e0b;
+}
+
+.insta-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0a0a0c;
+}
+
+/* Specs pills */
+.insta-spec-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CTA buttons */
+.insta-btn-primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #020617;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+  transition: all 0.2s ease;
+}
+
+.insta-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.insta-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none !important;
+}
+
+.insta-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff !important;
+}
+
+/* Bento Card */
+.insta-bento-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.insta-bento-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(245, 158, 11, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Product Card */
+.insta-product-card {
+  transition: all 0.25s ease;
+}
+
+.insta-product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Gallery Card */
+.insta-gallery-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px;
+  transition: all 0.25s ease;
+}
+
+.insta-gallery-card:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.insta-footer-root {
+  background: #111113;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+}
+
+/* ==========================================================================
+   INSTA360 STORE SHELL RESET (Neutralizes Bootstrap 3 conflicts cleanly)
+   ========================================================================== */
+.insta-store-shell {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: #111113;
+  background-color: #ffffff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.insta-store-shell a,
+.insta-store-shell a:hover,
+.insta-store-shell a:focus {
+  text-decoration: none !important;
+}
+
+.insta-store-shell h1,
+.insta-store-shell h2,
+.insta-store-shell h3,
+.insta-store-shell h4,
+.insta-store-shell h5,
+.insta-store-shell h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.15;
+}
+
+.insta-store-shell p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.insta-store-shell ul,
+.insta-store-shell ol {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.insta-store-shell button {
+  outline: none;
+}
+
+/* Hide scrollbars nicely in horizontal story/category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="5" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0 0.11  0 0 0 1.4 -0.35" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="2" seed="3" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.9 -0.25" result="g2"/>
+    <feMerge><feMergeNode in="g"/><feMergeNode in="g2"/></feMerge>
+  </filter>
+  <radialGradient id="light" cx="42%" cy="38%" r="75%">
+    <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+  </radialGradient>
+  <clipPath id="disc"><circle cx="600" cy="600" r="590"/></clipPath>
+</defs>
+<g clip-path="url(#disc)">
+  <rect width="1200" height="1200" fill="#7a4d2a"/>
+  <rect width="1200" height="1200" filter="url(#grain)"/>
+  <g stroke="#2a1608" stroke-opacity=".55" stroke-width="3">
+    <line x1="0" y1="262" x2="1200" y2="262"/><line x1="0" y1="438" x2="1200" y2="438"/>
+    <line x1="0" y1="600" x2="1200" y2="600" stroke-opacity=".3"/>
+    <line x1="0" y1="762" x2="1200" y2="762"/><line x1="0" y1="938" x2="1200" y2="938"/>
+  </g>
+  <rect width="1200" height="1200" fill="url(#light)"/>
+</g>
+<circle cx="600" cy="600" r="590" fill="none" stroke="#2a1608" stroke-width="10" stroke-opacity=".7"/>
+<circle cx="600" cy="600" r="578" fill="none" stroke="#c99a62" stroke-width="3" stroke-opacity=".35"/>
+</svg>

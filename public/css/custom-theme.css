@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   Modern Typography & Premium Dark / Light Theme System
+   Soft UI Dashboard Tailwind Extension
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+html {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100% !important;
+  -ms-text-size-adjust: 100% !important;
+}
+
+:root {
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --transition-speed: 0.25s;
+}
+
+body {
+  font-family: var(--font-primary) !important;
+  font-size: 1rem !important;
+  letter-spacing: -0.011em;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+  min-height: 100vh;
+}
+
+/* Force exact sidebar & main-content alignment (16rem = 256px, zero overlap) */
+aside#sidenav-main {
+  width: 16rem !important;
+  max-width: 16rem !important;
+  min-width: 16rem !important;
+}
+
+@media (min-width: 1200px) {
+  .soft-ui-admin-root main#main-content {
+    margin-left: 16rem !important;
+  }
+}
+
+/* Typography refinements (scoped to admin) */
+.soft-ui-admin-root h1,
+.soft-ui-admin-root h2,
+.soft-ui-admin-root h3,
+.soft-ui-admin-root h4,
+.soft-ui-admin-root h5,
+.soft-ui-admin-root h6 {
+  font-family: var(--font-primary) !important;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------
+   Dark Mode Classes & Elements Override (Triggered by html.dark)
+   --------------------------------------------------------- */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b0f19 !important; /* Deep modern charcoal slate */
+  color: #cbd5e1 !important;
+}
+
+/* Sidenav Dark Mode */
+html.dark aside#sidenav-main {
+  background-color: #111827 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html.dark aside a.text-slate-700,
+html.dark aside span {
+  color: #e2e8f0 !important;
+}
+
+html.dark aside .bg-white {
+  background-color: #1f2937 !important;
+}
+
+html.dark aside [sidenav-card] {
+  background-color: #1f2937 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Cards & Containers */
+html.dark .bg-white,
+html.dark .shadow-soft-xl {
+  background-color: #131c2e !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #0b0f19 !important;
+}
+
+/* Headings and High-Contrast Text */
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6,
+html.dark .text-slate-700,
+html.dark .text-slate-800,
+html.dark .text-gray-700,
+html.dark .text-gray-800,
+html.dark .text-black {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-600,
+html.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-slate-400,
+html.dark .text-gray-400 {
+  color: #64748b !important;
+}
+
+/* Borders and Separators */
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .border-b,
+html.dark .border-t,
+html.dark hr {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark hr {
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent) !important;
+}
+
+/* Tables in Dark Mode */
+html.dark table thead th {
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark table tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Inputs, Textareas, Selects */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="search"],
+html.dark input[type="number"],
+html.dark input[type="password"],
+html.dark select,
+html.dark textarea {
+  background-color: #0b0f19 !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark input::placeholder {
+  color: #64748b !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Dropdowns and Modals */
+html.dark [dropdown-menu],
+html.dark [fixed-plugin-card] {
+  background-color: #131c2e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+html.dark [dropdown-menu] a:hover {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+/* Top Navbar in Dark Mode */
+html.dark nav[navbar-main] {
+  background-color: rgba(19, 28, 46, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Breadcrumbs in Dark Mode */
+html.dark nav ol li a,
+html.dark nav ol li {
+  color: #94a3b8 !important;
+}
+
+html.dark nav ol li[aria-current="page"] {
+  color: #f8fafc !important;
+}
+
+/* Theme Toggle Button Effects */
+.theme-toggle-btn {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Smooth Scrollbar Custom */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* ==========================================================================
+   Universal Form Input, Select, Textarea & Label System (Light & Dark Mode)
+   Guaranteed visible borders, generous padding, 15px font, and high contrast
+   ========================================================================== */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+select,
+textarea,
+.form-flat-input,
+.form-input-styled {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0.75rem 1rem !important; /* 12px 16px */
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 0.75rem !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  font-family: inherit !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+/* Explicit icon-aware padding override for input fields with leading icon */
+input[type="text"].has-icon,
+input[type="number"].has-icon,
+input[type="email"].has-icon,
+input[type="url"].has-icon,
+input[type="password"].has-icon,
+input[type="search"].has-icon,
+textarea.has-icon,
+.eshop-input.has-icon,
+.form-control.has-icon,
+.input-wrapper input {
+  padding-left: 56px !important;
+}
+
+.input-wrapper textarea {
+  padding-left: 56px !important;
+}
+
+.auth-page-body input,
+.auth-slider-container input,
+.auth-input-group input {
+  padding-left: 56px !important;
+}
+
+.auth-page-body input.has-pwd-toggle,
+.auth-slider-container input.has-pwd-toggle,
+.auth-input-group input.has-pwd-toggle {
+  padding-right: 58px !important;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="url"]:hover,
+input[type="password"]:hover,
+input[type="search"]:hover,
+select:hover,
+textarea:hover,
+.form-flat-input:hover,
+.form-input-styled:hover {
+  border-color: #94a3b8 !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus,
+.form-flat-input:focus,
+.form-input-styled:focus {
+  outline: none !important;
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18) !important;
+  background-color: #ffffff !important;
+}
+
+html.dark input[type="text"],
+html.dark input[type="number"],
+html.dark input[type="email"],
+html.dark input[type="url"],
+html.dark input[type="password"],
+html.dark input[type="search"],
+html.dark select,
+html.dark textarea,
+html.dark .form-flat-input,
+html.dark .form-input-styled {
+  background-color: #0b0f19 !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark input[type="text"]:focus,
+html.dark input[type="number"]:focus,
+html.dark input[type="email"]:focus,
+html.dark input[type="url"]:focus,
+html.dark input[type="password"]:focus,
+html.dark input[type="search"]:focus,
+html.dark select:focus,
+html.dark textarea:focus,
+html.dark .form-flat-input:focus,
+html.dark .form-input-styled:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25) !important;
+  background-color: #111a2d !important;
+}
+
+/* Universal Label Styling with Guaranteed Margin and 15px Font */
+label,
+.form-flat-label,
+.form-label,
+.form-label-styled {
+  display: block !important;
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 700 !important;
+  color: #334155 !important;
+  margin-bottom: 0.5rem !important; /* 8px clean space above input */
+  margin-top: 0.25rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+html.dark label,
+html.dark .form-flat-label,
+html.dark .form-label,
+html.dark .form-label-styled {
+  color: #cbd5e1 !important;
+}
+
+/* Universal Form Group Margin */
+.form-field-group,
+.form-group-item,
+.form-group {
+  margin-bottom: 1.5rem !important; /* 24px clean vertical separation */
+}
+
+/* Responsive 2-Column Row (Pure CSS, 100% Reliable without Tailwind JIT) */
+.form-row-2col {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  margin-bottom: 1.5rem !important;
+  gap: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .form-row-2col {
+    flex-direction: row !important;
+    gap: 1.5rem !important;
+  }
+  .form-row-2col > div,
+  .form-row-2col > .form-col {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+  }
+}
+
+.form-row-3col {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  margin-bottom: 1.5rem !important;
+  gap: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .form-row-3col {
+    flex-direction: row !important;
+    gap: 1.25rem !important;
+  }
+  .form-row-3col > div,
+  .form-row-3col > .form-col {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Bulletproof Modal & Dialog Window Architecture (Flat UI)
+   Overrides purged Tailwind utilities with guaranteed positioning
+   ========================================================================== */
+
+/* Full-viewport Modal Backdrop Overlay */
+.modal-flat-backdrop,
+.modal-backdrop-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1.25rem !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+}
+
+/* Hidden state */
+.modal-flat-backdrop.hidden,
+.modal-backdrop-overlay.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Modal Dialog Card Box - Wide, Spacious & Product-Form Style */
+.modal-flat-card,
+.modal-dialog-box,
+.modal-dialog-wide {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 50rem !important; /* ~800px wide for spacious 2-column product style */
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 1.25rem !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  padding: 2rem !important;
+  box-sizing: border-box !important;
+  z-index: 100000 !important;
+  margin: auto !important;
+  animation: modalScaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+@keyframes modalScaleUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+html.dark .modal-flat-card,
+html.dark .modal-dialog-box {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Modal Internal Sections */
+.modal-header-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-bottom: 1rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  margin-bottom: 1.25rem !important;
+}
+
+html.dark .modal-header-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.modal-footer-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+  padding-top: 1.25rem !important;
+  margin-top: 1.25rem !important;
+  border-top: 1px solid #f1f5f9 !important;
+}
+
+html.dark .modal-footer-bar {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.modal-close-icon {
+  width: 2rem !important;
+  height: 2rem !important;
+  border-radius: 9999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.modal-close-icon:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  transform: rotate(90deg) !important;
+}
+
+html.dark .modal-close-icon {
+  background-color: #1f2937 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .modal-close-icon:hover {
+  background-color: #374151 !important;
+  color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   Typography & Utility Fallbacks (Guaranteed Visible and Crisp)
+   ========================================================================== */
+.text-3xs {
+  font-size: 0.75rem !important; /* 12px */
+  line-height: 1.15rem !important;
+}
+.text-2xs {
+  font-size: 0.8125rem !important; /* 13px */
+  line-height: 1.25rem !important;
+}
+.text-xxs {
+  font-size: 0.75rem !important; /* 12px */
+  line-height: 1.15rem !important;
+}
+
+/* Fluid responsive typography utilities */
+.text-readable-title {
+  font-size: clamp(1.25rem, 2vw, 1.75rem) !important;
+  line-height: 1.25 !important;
+}
+.text-readable-subhead {
+  font-size: clamp(0.875rem, 1.2vw, 1rem) !important;
+  line-height: 1.45 !important;
+}
+.text-readable-body {
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem) !important;
+  line-height: 1.5 !important;
+}
+
+
+/* Color Fallbacks for Uncompiled Tailwind Utilities */
+.bg-blue-600 {
+  background-color: #2563eb !important;
+}
+.bg-blue-500 {
+  background-color: #3b82f6 !important;
+}
+.hover\:bg-blue-700:hover {
+  background-color: #1d4ed8 !important;
+}
+.hover\:bg-blue-600:hover {
+  background-color: #2563eb !important;
+}
+.bg-blue-50 {
+  background-color: #eff6ff !important;
+}
+.text-blue-600 {
+  color: #2563eb !important;
+}
+.text-blue-700 {
+  color: #1d4ed8 !important;
+}
+.border-blue-500 {
+  border-color: #3b82f6 !important;
+}
+.border-blue-600 {
+  border-color: #2563eb !important;
+}
+
+/* ==========================================================================
+   Vibrant Button Classes (Guaranteed Visible Colors Across All Pages)
+   ========================================================================== */
+
+/* Primary Vibrant Blue Button */
+.btn-blue, .btn-primary-blue {
+  background-color: #2563eb !important;
+  background-image: linear-gradient(310deg, #1d4ed8 0%, #3b82f6 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-blue:hover, .btn-primary-blue:hover {
+  background-color: #1d4ed8 !important;
+  background-image: linear-gradient(310deg, #1e40af 0%, #2563eb 100%) !important;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.5) !important;
+  transform: translateY(-1px) !important;
+  color: #ffffff !important;
+}
+
+/* Primary Vibrant Purple / Pink Gradient Button */
+.btn-purple, .btn-gradient-purple {
+  background-color: #7928ca !important;
+  background-image: linear-gradient(310deg, #7928ca 0%, #ff0080 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(121, 40, 202, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-purple:hover, .btn-gradient-purple:hover {
+  box-shadow: 0 6px 16px rgba(121, 40, 202, 0.5) !important;
+  transform: translateY(-1px) !important;
+  color: #ffffff !important;
+}
+
+/* Vibrant Emerald / Success Green Button */
+.btn-emerald, .btn-success {
+  background-color: #10b981 !important;
+  background-image: linear-gradient(310deg, #17ad37 0%, #98ec2d 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 10px rgba(23, 173, 55, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-emerald:hover, .btn-success:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 15px rgba(23, 173, 55, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* Secondary Neutral Button */
+.btn-secondary-flat {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-secondary-flat:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.dark .btn-secondary-flat {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+/* Danger Red Button */
+.btn-danger, .btn-rose {
+  background-color: #dc2626 !important;
+  background-image: linear-gradient(310deg, #ea0606 0%, #ff667c 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  padding: 0.55rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px rgba(234, 6, 6, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-danger:hover, .btn-rose:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 14px rgba(234, 6, 6, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* Action Icon Buttons for Tables */
+.btn-action-icon {
+  width: 2rem !important;
+  height: 2rem !important;
+  border-radius: 0.5rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.75rem !important;
+  transition: all 0.18s ease !important;
+  border: none !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+
+.btn-action-view {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+}
+.btn-action-view:hover {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35) !important;
+  transform: scale(1.08) !important;
+}
+
+.btn-action-edit {
+  background-color: #faf5ff !important;
+  color: #9333ea !important;
+}
+.btn-action-edit:hover {
+  background-color: #9333ea !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(147, 51, 234, 0.35) !important;
+  transform: scale(1.08) !important;
+}
+
+.btn-action-delete {
+  background-color: #fff1f2 !important;
+  color: #e11d48 !important;
+}
+.btn-action-delete:hover {
+  background-color: #e11d48 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35) !important;
+  transform: scale(1.08) !important;
+}
+
+.btn-action-api {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
+.btn-action-api:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(51, 65, 85, 0.35) !important;
+  transform: scale(1.08) !important;
+}
+
+/* ==========================================================================
+   UI & Theme Settings Drawer & Controls
+   ========================================================================== */
+.accent-color-dot {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15) !important;
+}
+
+.accent-color-dot:hover {
+  transform: scale(1.18) !important;
+}
+
+.accent-color-dot.active-accent {
+  box-shadow: 0 0 0 3px #7928ca, 0 4px 8px rgba(121, 40, 202, 0.4) !important;
+  transform: scale(1.15) !important;
+}
+
+html.dark .accent-color-dot {
+  border-color: #1e293b !important;
+}
+
+html.dark .accent-color-dot.active-accent {
+  box-shadow: 0 0 0 3px #ff0080, 0 4px 8px rgba(255, 0, 128, 0.4) !important;
+}
+
+/* Custom Drawer Toggle Switch */
+.switch-toggle-custom {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+  outline: none;
+}
+
+.switch-toggle-custom:checked {
+  background-color: #7928ca;
+}
+
+.switch-toggle-custom::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  transition: transform 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.switch-toggle-custom:checked::after {
+  transform: translateX(20px);
+}
+
+/* Fixed Plugin Floating Gear Button */
+.btn-fixed-floating {
+  position: fixed !important;
+  bottom: 1.75rem !important;
+  right: 1.75rem !important;
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  cursor: pointer !important;
+  z-index: 9999 !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.btn-fixed-floating:hover {
+  transform: scale(1.1) rotate(45deg) !important;
+  color: #7928ca !important;
+  box-shadow: 0 15px 30px -5px rgba(121, 40, 202, 0.35) !important;
+}
+
+html.dark .btn-fixed-floating {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+.photo-upload-box {
+  width: 90px !important;
+  height: 90px !important;
+  min-width: 90px !important;
+  min-height: 90px !important;
+  max-width: 90px !important;
+  max-height: 90px !important;
+  border: 2px dashed #94a3b8 !important;
+  border-radius: 1rem !important;
+  background-color: #f8fafc !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  color: #64748b !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.photo-upload-box:hover {
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  transform: scale(1.03) !important;
+}
+
+html.dark .photo-upload-box {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #94a3b8 !important;
+}
+
+.photo-preview-item {
+  width: 90px !important;
+  height: 90px !important;
+  min-width: 90px !important;
+  min-height: 90px !important;
+  max-width: 90px !important;
+  max-height: 90px !important;
+  border-radius: 1rem !important;
+  border: 1px solid #cbd5e1 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  background-color: #f8fafc !important;
+  flex-shrink: 0 !important;
+}
+
+.photo-preview-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.photo-remove-btn {
+  position: absolute !important;
+  top: 4px !important;
+  right: 4px !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 9999px !important;
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease !important;
+  z-index: 10 !important;
+}
+
+.photo-remove-btn:hover {
+  background-color: #dc2626 !important;
+  transform: scale(1.15) !important;
+}
+
+/* ==========================================================================
+   Bakong KHQR Strict Sizing & Guaranteed Side-by-Side Responsive Grid
+   ========================================================================== */
+.khqr-testbench-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.75rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 2rem !important;
+  width: 100% !important;
+}
+
+@media (min-width: 992px) {
+  .khqr-testbench-grid {
+    display: grid !important;
+    grid-template-columns: 1.3fr 1fr !important;
+    gap: 1.75rem !important;
+    align-items: stretch !important;
+  }
+}
+
+.khqr-card-box {
+  background: #ffffff !important;
+  border-radius: 1.25rem !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+  padding: 1.75rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  height: 100% !important;
+}
+
+html.dark .khqr-card-box {
+  background-color: #131c2e !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* STRICT QR Code Frame & Image: Strict 180px, CANNOT EVER EXPAND */
+.khqr-frame-box {
+  width: 200px !important;
+  height: 200px !important;
+  max-width: 200px !important;
+  max-height: 200px !important;
+  min-width: 200px !important;
+  min-height: 200px !important;
+  border: 2.5px solid #f43f5e !important;
+  border-radius: 1.125rem !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 20px -4px rgba(244, 63, 94, 0.2) !important;
+  padding: 10px !important;
+  margin: 1rem auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+.khqr-code-img {
+  width: 180px !important;
+  height: 180px !important;
+  max-width: 180px !important;
+  max-height: 180px !important;
+  min-width: 180px !important;
+  min-height: 180px !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border-radius: 0.5rem !important;
+}
+
+/* ==========================================================================
+   Spacious, High-Legibility Form Styling & Responsive Grids
+   ========================================================================== */
+.form-field-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.form-label-styled {
+  display: block !important;
+  font-size: 0.9375rem !important; /* 15px */
+  font-weight: 700 !important;
+  color: #334155 !important;
+  margin-bottom: 0.5rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+html.dark .form-label-styled {
+  color: #e2e8f0 !important;
+}
+
+.form-input-styled {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.9375rem !important; /* 15px */
+  line-height: 1.45 !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-family: inherit !important;
+  transition: all 0.2s ease !important;
+}
+
+.form-input-styled:focus {
+  outline: none !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+}
+
+html.dark .form-input-styled {
+  background-color: #0b0f19 !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Responsive 2-column & 3-column Form Grids */
+.form-responsive-grid-2 {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 768px) {
+  .form-responsive-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+}
+
+.form-responsive-grid-3 {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+@media (min-width: 640px) {
+  .form-responsive-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+  }
+}
+
+/* Card Max-Width for Clean Proportions */
+.page-form-container {
+  width: 100% !important;
+  max-width: 64rem !important; /* 1024px */
+  margin: 0 auto 2.5rem auto !important;
+}
+
+/* Metadata gap spacing fallback */
+.meta-gap-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-right: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+
+
+/* ==========================================================================
+   SOFT UI ADMIN ROOT & TYPOGRAPHY ENHANCEMENT
+   Spacious, high-legibility layout matching Django backend
+   ========================================================================== */
+.soft-ui-admin-root {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+.soft-ui-admin-root :is(h1, h2, h3, h4, h5, h6, p, label, input, select, textarea, button) {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.soft-ui-admin-root a {
+  text-decoration: none;
+}
+
+.soft-ui-admin-root .table {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  border-collapse: separate !important;
+}
+
+.soft-ui-admin-root .table > thead > tr > th {
+  border-bottom: 2px solid #e2e8f0 !important;
+  vertical-align: middle !important;
+  padding: 14px 18px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #475569 !important;
+  background: #f8fafc !important;
+}
+
+.soft-ui-admin-root .table > tbody > tr > td {
+  border-top: 1px solid #f1f5f9 !important;
+  border-bottom: none !important;
+  vertical-align: middle !important;
+  padding: 16px 18px !important;
+  font-size: 14px !important;
+  color: #334155 !important;
+}
