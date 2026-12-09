@@ -67,20 +67,22 @@ function ProductFilter({
         </label>
       </div>
 
-      <div className="nh-chips" role="group" aria-label="Food categories">
-        <button type="button" className={`nh-chip ${selectedCategory === 'All' ? 'is-on' : ''}`} onClick={() => onSelectCategory('All')}>
-          {isKhmer ? 'មុខម្ហូបទាំងអស់' : 'All dishes'}
-        </button>
-        {categories.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            className={`nh-chip ${selectedCategory.toLowerCase() === c.name.toLowerCase() ? 'is-on' : ''}`}
-            onClick={() => onSelectCategory(c.name)}
-          >
-            {translateCategory(c.name)}
+      <div className="nh-sticky-cats">
+        <div className="nh-chips" role="group" aria-label="Food categories">
+          <button type="button" className={`nh-chip ${selectedCategory === 'All' ? 'is-on' : ''}`} onClick={() => onSelectCategory('All')}>
+            {isKhmer ? 'មុខម្ហូបទាំងអស់' : 'All dishes'}
           </button>
-        ))}
+          {categories.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={`nh-chip ${selectedCategory.toLowerCase() === c.name.toLowerCase() ? 'is-on' : ''}`}
+              onClick={() => onSelectCategory(c.name)}
+            >
+              {translateCategory(c.name)}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="nh-chips" role="group" aria-label="Dietary and special filters">

@@ -1,9 +1,12 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Truck } from 'lucide-react';
+import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, Truck, Sparkles, Utensils } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { productService } from '../../services/productService';
+
+const QUICK_KITCHEN_NOTES = ['Less spicy', 'No peanuts', 'Sauce on side', 'Extra herbs'];
 
 function CartDrawer({ isOpen, onClose }) {
   const {
@@ -13,11 +16,40 @@ function CartDrawer({ isOpen, onClose }) {
     shippingFee,
     grandTotal,
     restaurantSettings,
+    includeCutlery,
+    setIncludeCutlery,
+    kitchenNote,
+    setKitchenNote,
+    addToCart,
     updateQuantity,
     removeFromCart,
   } = useCart();
   const { isKhmer, translateDish } = useLanguage();
   const navigate = useNavigate();
+
+  const pairingSuggestions = useMemo(() => {
+    if (!cart.length) return [];
+    const inCartIds = new Set(cart.map((i) => String(i.product.id)));
+    const all = productService.getCachedProducts();
+    const drinksAndDesserts = all.filter((p) => {
+      if (inCartIds.has(String(p.id)) || p.availability === 'Sold Out' || p.stock <= 0) return false;
+      const cat = String(p.category || '').toLowerCase();
+      return cat.includes('drink') || cat.includes('dessert') || cat.includes('beverage') || cat.includes('cocktail');
+    });
+    if (drinksAndDesserts.length >= 2) return drinksAndDesserts.slice(0, 3);
+    const extras = all.filter((p) => !inCartIds.has(String(p.id)) && p.availability !== 'Sold Out' && p.stock > 0);
+    return [...drinksAndDesserts, ...extras.filter((e) => !drinksAndDesserts.some((d) => d.id === e.id))].slice(0, 3);
+  }, [cart]);
+
+  const toggleQuickNote = (tag) => {
+    const parts = kitchenNote
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const exists = parts.some((p) => p.toLowerCase() === tag.toLowerCase());
+    const next = exists ? parts.filter((p) => p.toLowerCase() !== tag.toLowerCase()) : [...parts, tag];
+    setKitchenNote(next.join(', '));
+  };
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -171,6 +203,73 @@ function CartDrawer({ isOpen, onClose }) {
                     </div>
                   );
                 })
+              )}
+
+              {cart.length > 0 && pairingSuggestions.length > 0 && (
+                <div className="nh-drawer-upsell">
+                  <div className="nh-drawer-upsell__head">
+                    <Sparkles size={13} color="#d4b57c" />
+                    <span>{isKhmer ? 'ស័ក្តិសមជាមួយ' : 'Pairs well with your order'}</span>
+                  </div>
+                  <div className="nh-drawer-upsell__list">
+                    {pairingSuggestions.map((sug) => {
+                      const sugDish = translateDish(sug);
+                      return (
+                        <div className="nh-drawer-upsell__card" key={sug.id}>
+                          <img src={sug.image} alt={sugDish.name} loading="lazy" decoding="async" />
+                          <div className="nh-drawer-upsell__info">
+                            <strong>{sugDish.name}</strong>
+                            <span>${Number(sug.price).toFixed(2)}</span>
+                          </div>
+                          <button
+                            type="button"
+                            className="nh-drawer-upsell__btn"
+                            onClick={() => addToCart(sug, 1)}
+                            aria-label={`Add ${sugDish.name}`}
+                          >
+                            <Plus size={13} />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {cart.length > 0 && (
+                <div className="nh-drawer-prefs">
+                  <div className="nh-drawer-prefs__notes">
+                    <span className="nh-drawer-prefs__label">
+                      {isKhmer ? 'កំណត់ចំណាំផ្ទះបាយ' : 'Kitchen Preferences'}
+                    </span>
+                    <div className="nh-drawer-prefs__chips">
+                      {QUICK_KITCHEN_NOTES.map((tag) => {
+                        const active = kitchenNote.toLowerCase().includes(tag.toLowerCase());
+                        return (
+                          <button
+                            key={tag}
+                            type="button"
+                            className={`nh-drawer-pref-chip ${active ? 'is-on' : ''}`}
+                            onClick={() => toggleQuickNote(tag)}
+                          >
+                            {tag}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <label className="nh-drawer-cutlery">
+                    <span className="nh-drawer-cutlery__left">
+                      <Utensils size={13} color="#d4b57c" />
+                      <span>{isKhmer ? 'ភ្ជាប់ស្លាបព្រា និងក្រដាសជូតមាត់' : 'Include cutlery & napkins'}</span>
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={includeCutlery}
+                      onChange={(e) => setIncludeCutlery(e.target.checked)}
+                    />
+                  </label>
+                </div>
               )}
             </div>
 

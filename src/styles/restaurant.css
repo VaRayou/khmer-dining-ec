@@ -711,12 +711,20 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(11, 10, 9, 0.35) 0%,
-    rgba(11, 10, 9, 0.12) 34%,
-    rgba(11, 10, 9, 0.72) 68%,
-    rgba(11, 10, 9, 0.96) 100%
+    rgba(11, 10, 9, 0.34) 0%,
+    rgba(11, 10, 9, 0.22) 32%,
+    rgba(11, 10, 9, 0.84) 68%,
+    rgba(11, 10, 9, 0.98) 100%
   );
   transition: opacity 0.4s ease;
+}
+.nh-cat__text h3 {
+  color: #f8f4ec !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.78);
+}
+.nh-cat__text p {
+  color: rgba(245, 241, 233, 0.84) !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
 }
 .nh-cat:hover img {
   transform: scale(1.07);
@@ -3519,5 +3527,344 @@ html {
   }
   .nh-card__add {
     width: auto !important;
+  }
+}
+
+/* ==========================================================================
+   FOOD E-COMMERCE CONVERSION POLISH (STEPPER, STICKY CATS, UPSELLS, STATUS, REVIEWS)
+   ========================================================================== */
+
+/* Inline Dish Card Quantity Stepper & Prep/Spice Cues */
+.nh-mini--prep,
+.nh-mini--spicy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nh-mini--prep {
+  color: rgba(245, 241, 233, 0.78);
+  border-color: rgba(212, 181, 124, 0.22);
+}
+.nh-mini--spicy {
+  color: #f1a183;
+  border-color: rgba(230, 126, 90, 0.35);
+  background: rgba(230, 126, 90, 0.08);
+}
+.nh-card__stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: rgba(212, 181, 124, 0.14);
+  border: 1px solid rgba(212, 181, 124, 0.65);
+  min-width: 102px;
+}
+.nh-card__stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(13, 13, 12, 0.7);
+  color: var(--nh-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.nh-card__stepper button:hover:not([disabled]) {
+  background: var(--nh-gold);
+  color: #141312;
+}
+.nh-card__stepper button[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.nh-card__stepper span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nh-ivory);
+  min-width: 22px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .nh-card__stepper {
+    width: 100%;
+    padding: 4px 6px;
+    min-height: 36px;
+  }
+}
+
+/* Sticky Course Filter Bar */
+.nh-sticky-cats {
+  position: sticky;
+  top: var(--nh-nav-h);
+  z-index: 25;
+  background: rgba(13, 13, 12, 0.94);
+  padding: 10px 0;
+  margin: -4px 0;
+  border-bottom: 1px solid rgba(245, 241, 233, 0.07);
+}
+
+/* Cart Drawer Pairing Upsells, Kitchen Notes & Cutlery Toggle */
+.nh-drawer-upsell {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 241, 233, 0.08);
+}
+.nh-drawer-upsell__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4b57c;
+  margin-bottom: 10px;
+}
+.nh-drawer-upsell__list {
+  display: grid;
+  gap: 8px;
+}
+.nh-drawer-upsell__card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(245, 241, 233, 0.03);
+  border: 1px solid rgba(245, 241, 233, 0.08);
+}
+.nh-drawer-upsell__card img {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.nh-drawer-upsell__info {
+  flex: 1;
+  min-width: 0;
+}
+.nh-drawer-upsell__info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nh-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nh-drawer-upsell__info span {
+  font-size: 11.5px;
+  color: #d4b57c;
+}
+.nh-drawer-upsell__btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 181, 124, 0.55);
+  background: rgba(212, 181, 124, 0.12);
+  color: var(--nh-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+.nh-drawer-upsell__btn:hover {
+  background: var(--nh-gold);
+  color: #141312;
+}
+.nh-drawer-prefs {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 241, 233, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nh-drawer-prefs__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 233, 0.56);
+  margin-bottom: 8px;
+}
+.nh-drawer-prefs__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nh-drawer-pref-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 241, 233, 0.14);
+  background: transparent;
+  color: rgba(245, 241, 233, 0.72);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nh-drawer-pref-chip.is-on {
+  border-color: #d4b57c;
+  background: rgba(212, 181, 124, 0.16);
+  color: #f5f1e9;
+}
+.nh-drawer-cutlery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(245, 241, 233, 0.03);
+  border: 1px solid rgba(245, 241, 233, 0.08);
+  cursor: pointer;
+  font-size: 12px;
+  color: rgba(245, 241, 233, 0.84);
+}
+.nh-drawer-cutlery__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nh-drawer-cutlery input {
+  accent-color: #d4b57c;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Live Kitchen Status Bar on Homepage */
+.nh-kitchen-bar {
+  background: #141311;
+  border-top: 1px solid rgba(212, 181, 124, 0.16);
+  border-bottom: 1px solid rgba(212, 181, 124, 0.16);
+  padding: 13px 0;
+}
+.nh-kitchen-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 12px;
+  color: rgba(245, 241, 233, 0.78);
+}
+.nh-kitchen-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nh-kitchen-bar__item strong {
+  color: #f5f1e9;
+  font-weight: 600;
+}
+.nh-kitchen-bar__sep {
+  opacity: 0.4;
+}
+.nh-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6cc070;
+  box-shadow: 0 0 0 4px rgba(108, 192, 112, 0.22);
+  flex-shrink: 0;
+}
+.nh-kitchen-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 181, 124, 0.55);
+  background: rgba(212, 181, 124, 0.12);
+  color: #f5f1e9 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+}
+.nh-kitchen-bar__cta:hover {
+  background: #d4b57c;
+  color: #141312 !important;
+}
+
+/* Editorial Guest Reviews Strip */
+.nh-reviews-band {
+  border-top: 1px solid rgba(245, 241, 233, 0.08);
+  background: linear-gradient(180deg, #100f0e 0%, #0d0d0c 100%);
+}
+.nh-reviews-band__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(245, 241, 233, 0.68);
+}
+.nh-reviews-band__stars {
+  display: inline-flex;
+  gap: 3px;
+}
+.nh-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.nh-review-card {
+  padding: 26px;
+  border-radius: 18px;
+  background: rgba(245, 241, 233, 0.025);
+  border: 1px solid rgba(212, 181, 124, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nh-review-card__stars {
+  display: inline-flex;
+  gap: 3px;
+}
+.nh-review-card blockquote {
+  margin: 0;
+  font-family: var(--nh-serif);
+  font-size: 20px;
+  line-height: 1.45;
+  font-style: italic;
+  color: rgba(245, 241, 233, 0.9);
+  flex: 1;
+}
+.nh-review-card footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 241, 233, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nh-review-card footer strong {
+  font-size: 13px;
+  color: #f5f1e9;
+  font-weight: 600;
+}
+.nh-review-card footer span {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(212, 181, 124, 0.8);
+}
+@media (max-width: 900px) {
+  .nh-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .nh-reviews-band__score {
+    align-items: flex-start;
   }
 }

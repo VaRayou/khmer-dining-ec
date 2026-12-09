@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ShoppingBag, Clock, MapPin, Star, Sparkles } from 'lucide-react';
 import { productService } from '../../services/productService';
 import { categoryService } from '../../services/categoryService';
 import { reservationService } from '../../services/reservationService';
@@ -147,6 +147,29 @@ function Home() {
       ) : (
         <section className="nh-tasting" aria-busy="true" />
       )}
+
+      {/* LIVE KITCHEN STATUS & DELIVERY RIBBON */}
+      <div className="nh-kitchen-bar">
+        <div className="nh-container nh-kitchen-bar__inner">
+          <div className="nh-kitchen-bar__item">
+            <span className="nh-live-dot" aria-hidden="true" />
+            <strong>{isKhmer ? 'ផ្ទះបាយកំពុងបើកដំណើរការ' : 'Kitchen Open'}</strong>
+            <span className="nh-kitchen-bar__sep">·</span>
+            <span>{isKhmer ? 'បម្រើអាហារ ១១:៣០ – ២២:៣០' : 'Service 11:30 – 22:30'}</span>
+          </div>
+          <div className="nh-kitchen-bar__item">
+            <Clock size={14} color="#d4b57c" />
+            <span>{isKhmer ? 'ដឹកជញ្ជូនភ្នំពេញ ២៥–៣៥ នាទី' : 'Phnom Penh Delivery · 25–35 min'}</span>
+          </div>
+          <div className="nh-kitchen-bar__item">
+            <MapPin size={14} color="#d4b57c" />
+            <span>{isKhmer ? '៤៨ វិថីព្រះស៊ីសុវត្ថិ' : '48 Sisowath Quay · Complimentary over $100'}</span>
+          </div>
+          <Link to="/shop" className="nh-kitchen-bar__cta">
+            <Sparkles size={13} /> {isKhmer ? 'កុម្ម៉ង់ឥឡូវ' : 'Order Now'}
+          </Link>
+        </div>
+      </div>
 
       {/* SECTION C - Featured dishes */}
       <section className="nh-section" id="featured">
@@ -501,6 +524,69 @@ function Home() {
                 <span><i className="nh-rleg nh-rleg--reserved" /> {isKhmer ? 'បានកក់ផ្ទាល់' : 'Live Booked'}</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION G - Editorial Guest Impressions & Press */}
+      <section className="nh-section nh-reviews-band">
+        <div className="nh-container">
+          <div className="nh-section-head">
+            <div>
+              <span className="nh-label">{isKhmer ? 'មតិភ្ញៀវ និងការវាយតម្លៃ' : 'Guest Impressions'}</span>
+              <h2 className="nh-h2">
+                {isKhmer ? 'សំឡេងពី' : 'Words from'} <em>{isKhmer ? 'តុអាហារ' : 'the table'}</em>
+              </h2>
+            </div>
+            <div className="nh-reviews-band__score">
+              <div className="nh-reviews-band__stars" aria-label="4.9 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={14} fill="#d4b57c" color="#d4b57c" />
+                ))}
+              </div>
+              <span>4.9 · 340+ {isKhmer ? 'ការវាយតម្លៃ' : 'verified diners'}</span>
+            </div>
+          </div>
+
+          <div className="nh-reviews-grid">
+            <article className="nh-review-card">
+              <div className="nh-review-card__stars">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={12} fill="#d4b57c" color="#d4b57c" />)}
+              </div>
+              <blockquote>
+                &ldquo;The Kampot Pepper Crab and Amok Trey arrived warm in stoneware-grade packaging — genuinely the finest Khmer dining experience in Phnom Penh, whether at the walnut table or at home.&rdquo;
+              </blockquote>
+              <footer>
+                <strong>Sovannara K.</strong>
+                <span>Sisowath Quay · Verified Order</span>
+              </footer>
+            </article>
+
+            <article className="nh-review-card">
+              <div className="nh-review-card__stars">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={12} fill="#d4b57c" color="#d4b57c" />)}
+              </div>
+              <blockquote>
+                &ldquo;Quiet confidence in every course. Hand-pounded kroeung, wild Mekong fish, and a palm-sugar cocktail list that rivals Asia&apos;s best tasting rooms.&rdquo;
+              </blockquote>
+              <footer>
+                <strong>Phnom Penh Culinary Review</strong>
+                <span>2026 Dining Guide · Editor&apos;s Pick</span>
+              </footer>
+            </article>
+
+            <article className="nh-review-card">
+              <div className="nh-review-card__stars">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={12} fill="#d4b57c" color="#d4b57c" />)}
+              </div>
+              <blockquote>
+                &ldquo;Booked four seats at the Angkor Salon and ordered the Num Banh Chok again the next afternoon. Fast delivery, effortless KHQR payment, unforgettable flavours.&rdquo;
+              </blockquote>
+              <footer>
+                <strong>Claire &amp; Dara M.</strong>
+                <span>BKK1 · Repeat Guest</span>
+              </footer>
+            </article>
           </div>
         </div>
       </section>

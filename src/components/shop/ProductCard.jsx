@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Plus, Check, ArrowUpRight } from 'lucide-react';
+import { Heart, Plus, Minus, Check, ArrowUpRight, Clock, Flame } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useLanguage } from '../../context/LanguageContext';
 
 /** Luxury fine-dining dish card (kept as ProductCard.jsx so existing imports keep working). */
 function ProductCard({ product }) {
-  const { addToCart } = useCart();
+  const { cart, addToCart, updateQuantity } = useCart();
   const { has, toggle } = useWishlist();
   const { t, isKhmer, translateDish, translateCategory, translateTag } = useLanguage();
   const [justAdded, setJustAdded] = useState(false);
@@ -18,6 +18,15 @@ function ProductCard({ product }) {
   const wished = has(product.id);
   const altImage = Array.isArray(product.gallery) && product.gallery.length > 1 ? product.gallery[1] : null;
   const tags = [...(product.dietary || []).slice(0, 2), ...(product.spicy ? ['Spicy'] : [])].slice(0, 2);
+  const cartEntry = cart.find((item) => String(item.product.id) === String(product.id));
+  const cartQty = cartEntry ? cartEntry.quantity : 0;
+  const prepLabel =
+    product.specs?.prepTime ||
+    (String(product.category || '').toLowerCase().includes('drink')
+      ? '5 min'
+      : String(product.category || '').toLowerCase().includes('dessert')
+        ? '10 min'
+        : '15–20 min');
 
   const handleQuickAdd = (e) => {
     e.preventDefault();
@@ -73,13 +82,22 @@ function ProductCard({ product }) {
 
         <p className="nh-card__desc">{dish.shortDescription || dish.description}</p>
 
-        {tags.length > 0 && (
-          <div className="nh-card__meta">
-            {tags.map((tag) => (
+        <div className="nh-card__meta">
+          <span className="nh-mini nh-mini--prep">
+            <Clock size={10} /> {prepLabel}
+          </span>
+          {product.spicy && (
+            <span className="nh-mini nh-mini--spicy">
+              <Flame size={10} /> {translateTag('Spicy')}
+            </span>
+          )}
+          {tags
+            .filter((tag) => tag.toLowerCase() !== 'spicy')
+            .slice(0, 1)
+            .map((tag) => (
               <span className="nh-mini" key={tag}>{translateTag(tag)}</span>
             ))}
-          </div>
-        )}
+        </div>
 
         <div className="nh-card__foot">
           <div className="nh-card__price-col">
@@ -93,23 +111,50 @@ function ProductCard({ product }) {
             </span>
           </div>
 
-          <button
-            type="button"
-            className={`nh-card__add ${justAdded ? 'is-added' : ''}`}
-            disabled={soldOut}
-            onClick={handleQuickAdd}
-            aria-label={`Add ${dish.name} to order`}
-          >
-            {justAdded ? (
-              <>
-                <Check size={14} /> {isKhmer ? 'បានដាក់' : 'Added'}
-              </>
-            ) : (
-              <>
-                <Plus size={14} /> {t('card.addToCart')}
-              </>
-            )}
-          </button>
+          {cartQty > 0 && !soldOut ? (
+            <div className="nh-card__stepper" role="group" aria-label={`Quantity for ${dish.name}`}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  updateQuantity(product.id, cartQty - 1);
+                }}
+                aria-label={`Decrease ${dish.name} quantity`}
+              >
+                <Minus size={13} />
+              </button>
+              <span>{cartQty}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  updateQuantity(product.id, cartQty + 1);
+                }}
+                disabled={cartQty >= (product.stock || 99)}
+                aria-label={`Increase ${dish.name} quantity`}
+              >
+                <Plus size={13} />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={`nh-card__add ${justAdded ? 'is-added' : ''}`}
+              disabled={soldOut}
+              onClick={handleQuickAdd}
+              aria-label={`Add ${dish.name} to order`}
+            >
+              {justAdded ? (
+                <>
+                  <Check size={14} /> {isKhmer ? 'បានដាក់' : 'Added'}
+                </>
+              ) : (
+                <>
+                  <Plus size={14} /> {t('card.addToCart')}
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </article>

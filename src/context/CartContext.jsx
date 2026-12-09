@@ -16,6 +16,37 @@ export function CartProvider({ children }) {
 
   const [notification, setNotification] = useState(null);
   const [restaurantSettings, setRestaurantSettings] = useState(() => settingsService.getCachedSync() || DEFAULT_SETTINGS);
+  const [includeCutlery, setIncludeCutlery] = useState(() => {
+    try {
+      const saved = localStorage.getItem('yeak_include_cutlery');
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
+  const [kitchenNote, setKitchenNote] = useState(() => {
+    try {
+      return localStorage.getItem('yeak_kitchen_note') || '';
+    } catch {
+      return '';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('yeak_include_cutlery', String(includeCutlery));
+    } catch {
+      // Ignore storage error
+    }
+  }, [includeCutlery]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('yeak_kitchen_note', kitchenNote);
+    } catch {
+      // Ignore storage error
+    }
+  }, [kitchenNote]);
 
   useEffect(() => {
     let alive = true;
@@ -83,6 +114,7 @@ export function CartProvider({ children }) {
 
   const clearCart = () => {
     setCart([]);
+    setKitchenNote('');
   };
 
   // Calculations driven live by Admin Restaurant Settings
@@ -101,6 +133,10 @@ export function CartProvider({ children }) {
     grandTotal,
     restaurantSettings,
     notification,
+    includeCutlery,
+    setIncludeCutlery,
+    kitchenNote,
+    setKitchenNote,
     addToCart,
     updateQuantity,
     removeFromCart,

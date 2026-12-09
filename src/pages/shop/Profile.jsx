@@ -1,15 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { User, ShoppingBag, Calendar, MapPin, Edit2, Save, CheckCircle2, Sliders, ArrowRight, Award, XCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { User, ShoppingBag, Calendar, MapPin, Edit2, Save, CheckCircle2, Sliders, ArrowRight, Award, XCircle, RotateCcw } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { orderService } from '../../services/orderService';
+import { productService } from '../../services/productService';
 import { reservationService } from '../../services/reservationService';
 import { settingsService } from '../../services/settingsService';
 import OrderProgressTracker from '../../components/shop/OrderProgressTracker';
 
 function Profile() {
   const { user, updateProfile, isAuthenticated, isAdmin, isStaff } = useAuth();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   const { isKhmer } = useLanguage();
   const [activeTab, setActiveTab] = useState('orders');
   const [isEditing, setIsEditing] = useState(false);
@@ -78,6 +82,34 @@ function Profile() {
     } finally {
       setCancellingId(null);
     }
+  };
+
+  const handleReorder = (order) => {
+    const items = Array.isArray(order?.items) ? order.items : [];
+    if (items.length === 0) return;
+    const catalog = productService.getCachedProducts();
+    items.forEach((it) => {
+      const matched = catalog.find(
+        (p) =>
+          String(p.id) === String(it.productId || it.id) ||
+          String(p.name || '').toLowerCase() === String(it.name || '').toLowerCase()
+      );
+      if (matched) {
+        addToCart(matched, Math.max(1, Number(it.quantity) || 1));
+      } else {
+        addToCart(
+          {
+            id: it.productId || it.id || `reorder-${it.name}`,
+            name: it.name || 'YEAK Dish',
+            price: Number(it.price) || 18,
+            image: it.image || '/img/menu/dish-01.svg',
+            stock: 20,
+          },
+          Math.max(1, Number(it.quantity) || 1)
+        );
+      }
+    });
+    navigate('/cart');
   };
 
   const handleSave = async (e) => {
@@ -189,6 +221,15 @@ function Profile() {
                         {o.orderStatus}
                       </div>
                       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 8, flexWrap: 'wrap' }}>
+                        {o.items?.length > 0 && (
+                          <button
+                            type="button"
+                            className="nh-btn nh-btn--gold nh-btn--sm"
+                            onClick={() => handleReorder(o)}
+                          >
+                            <RotateCcw size={13} /> {isKhmer ? 'កុម្ម៉ង់ម្តងទៀត' : 'Order again'}
+                          </button>
+                        )}
                         {['Pending', 'Confirmed'].includes(o.orderStatus) && (
                           <button
                             type="button"
