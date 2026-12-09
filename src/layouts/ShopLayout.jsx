@@ -14,7 +14,8 @@ function ShopLayout() {
   const { isKhmer } = useLanguage();
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const hideFloatingCart = ['/cart', '/checkout', '/order-success'].includes(location.pathname);
+  const isDishDetail = /^\/(shop|menu)\/[^/]+/.test(location.pathname);
+  const hideFloatingCart = ['/cart', '/checkout', '/order-success'].includes(location.pathname) || isDishDetail;
 
   // Scroll to top on route change (hash links on Home are handled by the page itself).
   useEffect(() => {

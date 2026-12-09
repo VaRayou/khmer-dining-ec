@@ -19,14 +19,15 @@ const PAYMENT_OPTIONS = [
 
 function Checkout() {
   const { user } = useAuth();
-  const { cart, clearCart, shippingFee, restaurantSettings } = useCart();
+  const { cart, clearCart, shippingFee, restaurantSettings, kitchenNote, includeCutlery } = useCart();
   const { isKhmer, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const discountPercent = Number(location.state?.discountPercent) || 0;
+  const passedCoupon = location.state?.appliedCoupon || null;
 
-  const [couponInput, setCouponInput] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponInput, setCouponInput] = useState(() => passedCoupon?.code || '');
+  const [appliedCoupon, setAppliedCoupon] = useState(() => passedCoupon);
   const [couponError, setCouponError] = useState('');
   const [couponLoading, setCouponLoading] = useState(false);
   const [loyalty, setLoyalty] = useState({ points: 0, tier: 'Member', redeemable_usd: 0 });
@@ -42,14 +43,19 @@ function Checkout() {
     return () => { alive = false; };
   }, [user?.email]);
 
-  const [formData, setFormData] = useState({
-    recipient_name: user?.name || '',
-    recipient_email: user?.email || '',
-    recipient_phone: user?.phone || '',
-    district: 'Daun Penh',
-    street_address: user?.address || '',
-    city: 'Phnom Penh',
-    notes: '',
+  const [formData, setFormData] = useState(() => {
+    const parts = [];
+    if (kitchenNote) parts.push(kitchenNote);
+    parts.push(includeCutlery ? 'Include cutlery & napkins' : 'No disposable cutlery needed');
+    return {
+      recipient_name: user?.name || '',
+      recipient_email: user?.email || '',
+      recipient_phone: user?.phone || '',
+      district: 'Daun Penh',
+      street_address: user?.address || '',
+      city: 'Phnom Penh',
+      notes: parts.join(' · '),
+    };
   });
   const [fulfilment, setFulfilment] = useState('delivery');
   const [paymentMethod, setPaymentMethod] = useState('BAKONG_KHQR');

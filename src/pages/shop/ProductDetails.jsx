@@ -285,6 +285,42 @@ function ProductDetails() {
           </div>
         </section>
       )}
+
+      {/* Mobile Sticky Bottom "Add to Order" Thumb Bar */}
+      <div className="nh-detail-thumbbar">
+        <div className="nh-detail-thumbbar__price">
+          <span>{option ? option.name : translateCategory(product.category)}</span>
+          <strong>${total.toFixed(2)}</strong>
+        </div>
+        <div className="nh-detail-thumbbar__qty" role="group" aria-label="Quantity">
+          <button
+            type="button"
+            onClick={() => setQuantity((q) => clampQty(q - 1))}
+            disabled={quantity <= 1 || soldOut}
+            aria-label="Decrease quantity"
+          >
+            <Minus size={14} />
+          </button>
+          <span>{quantity}</span>
+          <button
+            type="button"
+            onClick={() => setQuantity((q) => clampQty(q + 1))}
+            disabled={quantity >= maxQty || soldOut}
+            aria-label="Increase quantity"
+          >
+            <Plus size={14} />
+          </button>
+        </div>
+        <button
+          type="button"
+          className="nh-btn nh-btn--gold nh-detail-thumbbar__cta"
+          disabled={soldOut}
+          onClick={handleAdd}
+        >
+          <ShoppingBag size={14} />
+          <span>{soldOut ? t('card.soldOut') : (isKhmer ? 'ដាក់កន្ត្រក' : 'Add to order')}</span>
+        </button>
+      </div>
     </div>
   );
 }

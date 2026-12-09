@@ -5,7 +5,7 @@ import { settingsService, DEFAULT_SETTINGS } from '../../services/settingsServic
 import { useLanguage } from '../../context/LanguageContext';
 
 function Footer() {
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState(() => settingsService.getCachedSync() || DEFAULT_SETTINGS);
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -29,10 +29,29 @@ function Footer() {
             </Link>
             <p>{t('footer.brandDesc')}</p>
             <div className="nh-social" aria-label="Social media">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fab fa-instagram" /></a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f" /></a>
-              <a href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><i className="fab fa-tiktok" /></a>
-              <a href="https://t.me" target="_blank" rel="noreferrer" aria-label="Telegram"><i className="fab fa-telegram-plane" /></a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                </svg>
+              </a>
+              <a href="https://t.me" target="_blank" rel="noreferrer" aria-label="Telegram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -70,6 +89,12 @@ function Footer() {
 
         <div className="nh-footer__bottom">
           <span>© {new Date().getFullYear()} {settings.restaurantName} · {settings.tagline}</span>
+          <div className="nh-footer__pay" aria-label="Accepted payment methods">
+            <span>Bakong KHQR</span>
+            <span>ABA Pay</span>
+            <span>Visa / Mastercard</span>
+            <span>Cash on Delivery</span>
+          </div>
           <span>{t('footer.allergy')}</span>
         </div>
       </div>
