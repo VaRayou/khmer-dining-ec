@@ -20,9 +20,21 @@ function ProductDetails() {
   const { isKhmer, t, translateDish, translateCategory } = useLanguage();
   const pageRef = useRef(null);
 
-  const [product, setProduct] = useState(null);
-  const [related, setRelated] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initialCached = useMemo(() => {
+    const all = productService.getCachedProducts();
+    const found = all.find((p) => String(p.id) === String(id)) || null;
+    if (!found) return { found: null, rel: [] };
+    const others = all.filter((p) => String(p.id) !== String(found.id));
+    const sameCat = others.filter((p) => p.category === found.category);
+    return {
+      found,
+      rel: [...sameCat, ...others.filter((p) => p.category !== found.category)].slice(0, 4),
+    };
+  }, [id]);
+
+  const [product, setProduct] = useState(() => initialCached.found);
+  const [related, setRelated] = useState(() => initialCached.rel);
+  const [loading, setLoading] = useState(() => !initialCached.found);
   const [quantity, setQuantity] = useState(1);
   const [optionIdx, setOptionIdx] = useState(0);
   const [imageIdx, setImageIdx] = useState(0);
@@ -30,22 +42,29 @@ function ProductDetails() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      setLoading(true);
+      if (initialCached.found) {
+        setProduct(initialCached.found);
+        setRelated(initialCached.rel);
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
+      setQuantity(1);
+      setOptionIdx(0);
+      setImageIdx(0);
       window.scrollTo(0, 0);
       try {
-        const data = await productService.getProductById(id);
+        const [data, all] = await Promise.all([
+          productService.getProductById(id),
+          productService.getProducts(),
+        ]);
         if (!alive) return;
         if (data) {
           setProduct(data);
-          setQuantity(1);
-          setOptionIdx(0);
-          setImageIdx(0);
-          const all = await productService.getProducts();
-          if (!alive) return;
           const others = all.filter((p) => String(p.id) !== String(data.id));
           const sameCat = others.filter((p) => p.category === data.category);
           setRelated([...sameCat, ...others.filter((p) => p.category !== data.category)].slice(0, 4));
-        } else {
+        } else if (!initialCached.found) {
           setProduct(null);
         }
       } catch (err) {
@@ -55,7 +74,7 @@ function ProductDetails() {
       }
     })();
     return () => { alive = false; };
-  }, [id]);
+  }, [id, initialCached]);
 
   useReveal(pageRef, [product?.id, related.length]);
 

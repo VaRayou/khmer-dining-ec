@@ -27,10 +27,18 @@ export const mapMongoCategory = (c, idx = 0) => {
 
 export const INITIAL_MONGO_CATEGORIES = DEMO_CATEGORIES.map((c, i) => mapMongoCategory({ ...c, banner_image: c.image, status: 'Active' }, i));
 
+const MEMORY_TTL_MS = 30000;
+let memoryCategories = null;
+let memoryCategoriesAt = 0;
+
 const readCachedCategories = () => {
+  if (Array.isArray(memoryCategories) && memoryCategories.length > 0) return memoryCategories;
   try {
     const parsed = JSON.parse(localStorage.getItem(CATEGORIES_CACHE_KEY) || 'null');
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      memoryCategories = parsed;
+      return parsed;
+    }
   } catch {
     // Ignore cache read errors
   }
@@ -38,6 +46,8 @@ const readCachedCategories = () => {
 };
 
 const writeCachedCategories = (list) => {
+  memoryCategories = list;
+  memoryCategoriesAt = Date.now();
   try {
     localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify(list));
   } catch {
@@ -45,10 +55,17 @@ const writeCachedCategories = (list) => {
   }
 };
 export const categoryService = {
+  /** Synchronous cache accessor for instant 0ms route rendering (stale-while-revalidate). */
+  getCachedCategories: () => readCachedCategories(),
+
   /**
    * Fetches categories directly from MongoDB collection via backend DRF API.
    */
   getCategories: async (params = {}) => {
+    const hasParams = params && Object.keys(params).length > 0;
+    if (!hasParams && Array.isArray(memoryCategories) && Date.now() - memoryCategoriesAt < MEMORY_TTL_MS) {
+      return memoryCategories;
+    }
     try {
       const res = await api.get('/categories/', { params });
       const rawList = Array.isArray(res.data)
@@ -59,6 +76,10 @@ export const categoryService = {
 
       if (rawList && rawList.length > 0) {
         const mapped = rawList.map((c, idx) => mapMongoCategory(c, idx)).filter(Boolean);
+        if (!hasParams) {
+          memoryCategories = mapped;
+          memoryCategoriesAt = Date.now();
+        }
         try {
           localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify(mapped));
         } catch {

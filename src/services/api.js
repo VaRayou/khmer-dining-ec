@@ -1,12 +1,24 @@
 import axios from 'axios';
 
 // Centralized Axios instance for Django REST Framework backend with JWT authentication
+const resolvedBaseURL =
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL) ||
+  'http://127.0.0.1:8000/api';
+
+const isUnreachableLocalApiFromRemoteHost = () => {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  const isRemoteHost = host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.');
+  const targetsLocalhost = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/i.test(resolvedBaseURL);
+  return isRemoteHost && targetsLocalhost;
+};
+
 const api = axios.create({
-  baseURL: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL) || 'http://127.0.0.1:8000/api',
+  baseURL: resolvedBaseURL,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 4000,
 });
 
 const isOfflineMockToken = (token) => {
@@ -26,6 +38,9 @@ const isOfflineMockToken = (token) => {
 // Request interceptor to attach real JWT Bearer tokens (skips local offline mock tokens)
 api.interceptors.request.use(
   (config) => {
+    if (isUnreachableLocalApiFromRemoteHost()) {
+      return Promise.reject(new Error('Local API unreachable from deployed host; using instant offline cache'));
+    }
     try {
       const token = typeof localStorage !== 'undefined' ? localStorage.getItem('eshopper_token') : null;
       if (token && !isOfflineMockToken(token)) {

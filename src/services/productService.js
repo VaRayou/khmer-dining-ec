@@ -89,10 +89,18 @@ export const mapMongoProduct = (item, idx = 0) => {
 export const INITIAL_MONGO_PRODUCTS = DEMO_DISHES.map((d, i) => mapMongoProduct(d, i));
 
 
+const MEMORY_TTL_MS = 30000;
+let memoryProducts = null;
+let memoryProductsAt = 0;
+
 const readCachedProducts = () => {
+  if (Array.isArray(memoryProducts) && memoryProducts.length > 0) return memoryProducts;
   try {
     const parsed = JSON.parse(localStorage.getItem(PRODUCTS_CACHE_KEY) || 'null');
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      memoryProducts = parsed;
+      return parsed;
+    }
   } catch {
     // Ignore cache read error
   }
@@ -100,10 +108,17 @@ const readCachedProducts = () => {
 };
 
 export const productService = {
+  /** Synchronous cache accessor for instant 0ms route rendering (stale-while-revalidate). */
+  getCachedProducts: () => readCachedProducts(),
+
   /**
    * Fetches products directly from MongoDB collection via backend DRF API.
    */
   getProducts: async (params = {}) => {
+    const hasParams = params && Object.keys(params).length > 0;
+    if (!hasParams && Array.isArray(memoryProducts) && Date.now() - memoryProductsAt < MEMORY_TTL_MS) {
+      return memoryProducts;
+    }
     try {
       const res = await api.get('/products/', { params });
       const rawList = Array.isArray(res.data)
@@ -114,6 +129,10 @@ export const productService = {
 
       if (rawList && rawList.length > 0) {
         const mapped = rawList.map((item, idx) => mapMongoProduct(item, idx)).filter(Boolean);
+        if (!hasParams) {
+          memoryProducts = mapped;
+          memoryProductsAt = Date.now();
+        }
         try {
           localStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(mapped));
         } catch {

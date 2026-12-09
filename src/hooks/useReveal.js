@@ -15,29 +15,50 @@ export function useReveal(scopeRef, deps = []) {
     if (!scope || prefersReducedMotion()) return undefined;
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-    const travel = isMobile ? 18 : 44;
-    const dur = isMobile ? 0.45 : MOTION.slow;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+    const travel = isMobile ? 14 : 32;
+    const dur = isMobile ? 0.35 : 0.6;
+
+    const isInViewport = (el) => {
+      try {
+        return el.getBoundingClientRect().top < vh * 0.96;
+      } catch {
+        return false;
+      }
+    };
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.from(el, {
-          y: travel,
-          opacity: 0,
-          duration: dur,
-          ease: MOTION.ease,
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-        });
+        if (isInViewport(el)) {
+          gsap.fromTo(el, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: MOTION.ease });
+        } else {
+          gsap.from(el, {
+            y: travel,
+            opacity: 0,
+            duration: dur,
+            ease: MOTION.ease,
+            scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+          });
+        }
       });
 
       gsap.utils.toArray('[data-reveal-stagger]').forEach((group) => {
-        gsap.from(group.children, {
-          y: isMobile ? 20 : 56,
-          opacity: 0,
-          duration: dur,
-          ease: MOTION.ease,
-          stagger: isMobile ? 0.05 : 0.12,
-          scrollTrigger: { trigger: group, start: 'top 90%', once: true },
-        });
+        if (isInViewport(group)) {
+          gsap.fromTo(
+            group.children,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, ease: MOTION.ease, stagger: 0.04 }
+          );
+        } else {
+          gsap.from(group.children, {
+            y: isMobile ? 16 : 36,
+            opacity: 0,
+            duration: dur,
+            ease: MOTION.ease,
+            stagger: isMobile ? 0.04 : 0.08,
+            scrollTrigger: { trigger: group, start: 'top 92%', once: true },
+          });
+        }
       });
 
       gsap.utils.toArray('[data-split]').forEach((el) => {

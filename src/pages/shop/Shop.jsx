@@ -14,9 +14,9 @@ const ITEMS_PER_PAGE = 8;
 /** Customer menu page (route /shop, aliases /menu and /products). Dishes = products. */
 function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(() => productService.getCachedProducts());
+  const [categories, setCategories] = useState(() => categoryService.getCachedCategories());
+  const [loading, setLoading] = useState(() => productService.getCachedProducts().length === 0);
   const gridRef = useRef(null);
   const { t } = useLanguage();
 
@@ -114,16 +114,16 @@ function Shop() {
     [filtered, page]
   );
 
-  useReveal(gridRef, [loading, page, filtered.length]);
+  useReveal(gridRef, []);
 
   return (
     <div ref={gridRef}>
       <header className="nh-page-hero">
         <div className="nh-container">
           <KbachTitle text="បញ្ជីមុខម្ហូប" />
-          <span className="nh-label" style={{ display: 'block', marginTop: 12 }} data-reveal>{t('shop.label')}</span>
-          <h1 className="nh-h1" data-reveal>{t('shop.title')} <em>{t('shop.titleEm')}</em></h1>
-          <p className="nh-lead" data-reveal>{t('shop.lead')}</p>
+          <span className="nh-label" style={{ display: 'block', marginTop: 12 }}>{t('shop.label')}</span>
+          <h1 className="nh-h1">{t('shop.title')} <em>{t('shop.titleEm')}</em></h1>
+          <p className="nh-lead">{t('shop.lead')}</p>
         </div>
       </header>
 

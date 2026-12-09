@@ -27,8 +27,8 @@ const RESERVE_ZONES = [
 const RESERVE_TIMES = ['18:00', '19:30', '20:30'];
 
 function Home() {
-  const [dishes, setDishes] = useState([]);
-  const [categories, setCategories] = useState([]);
+  const [dishes, setDishes] = useState(() => productService.getCachedProducts());
+  const [categories, setCategories] = useState(() => categoryService.getCachedCategories());
   const [reservations, setReservations] = useState([]);
   const [reserveZone, setReserveZone] = useState('walnut-table');
   const [reserveTime, setReserveTime] = useState('19:30');
